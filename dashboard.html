@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund agent evaluations</title>
+<style>
+:root{--ink:#163432;--muted:#526661;--rule:#dce3de;--pass:#006a54;--fail:#a33524}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f1;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123633;color:white}
+main,.intro{width:min(1080px,92%);margin:auto}
+.intro,.row,.navigation,.score,.views,.badge,.step,.check,.trial-list{display:flex;align-items:center;gap:12px}
+.intro,.row,.check{justify-content:space-between}
+.intro{padding:36px 0;gap:32px}
+h1,h2,p,ol{margin:0}
+h1{font-size:clamp(24px,3.3vw,38px);letter-spacing:-.045em;line-height:1.15}
+h2{font-size:21px;letter-spacing:-.025em;line-height:1.2}
+.intro p{margin-top:10px;color:#c7e2d9}
+#scores{width:40%;min-width:310px}
+.score{font-size:14px;font-weight:600;line-height:2}
+.score span:first-child{width:58px}
+.strip{flex:1;display:flex;gap:4px}
+.strip i{height:13px;background:#ffac90;border-radius:3px;flex:1}
+.strip i.ok{background:#6ce5c1}
+.score span:last-child{min-width:92px;text-align:right}
+button,select,label{font:inherit;color:inherit;cursor:pointer}
+button,select{background:white;border:1px solid #bfccc4;border-radius:9px;min-height:44px}
+button{width:44px;padding:0;font-size:21px}
+button:hover,select:hover{border-color:var(--pass)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible,input:focus-visible+span{outline:3px solid #2672bf;outline-offset:3px}
+select{padding:6px 9px;font-weight:650;min-width:0;max-width:100%;flex:1;text-overflow:ellipsis}
+.picker{margin:26px 0 18px;align-items:flex-end;flex-wrap:wrap}
+.selector{width:min(100%,475px)}
+.navigation{gap:6px;margin-top:7px}
+.navigation button{flex:none}
+.meta,.muted,th,.note{color:var(--muted);font-size:13px}
+.meta{font-weight:600}
+#expected strong{display:block;font-size:26px;letter-spacing:-.03em}
+.views{gap:4px;margin:0 0 16px;padding:0;border:none}
+.views label{position:relative}
+.views span{display:block;padding:9px 15px;border-radius:8px;font-weight:600;font-size:14px}
+.views input,.sr{position:absolute;opacity:0;width:1px;height:1px}
+.views input:checked+span{background:var(--ink);color:white}
+.views input:not(:checked)+span:hover{background:#e2eae3}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+article,section{padding:23px;border:1px solid var(--rule);background:white;border-radius:15px;box-shadow:0 2px 3px #173c3205}
+.badge,.outcome,.trial{font-size:13px;font-weight:650;border-radius:6px;background:#edf2ef;padding:4px 9px}
+.success{background:#daf5eb;color:var(--pass)}
+.failure{background:#ffebe4;color:var(--fail)}
+.problem{color:var(--fail)}
+.correct{color:var(--pass)}
+table{width:100%;border-collapse:collapse;margin:17px 0 12px;text-align:right;font-size:14px}
+th,td{padding:7px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:500}
+th:first-child,td:first-child{text-align:left}
+article td:last-child{font-weight:700}
+.detail{border-top:1px solid var(--rule);margin-top:18px;padding-top:16px}
+ol{list-style:none;padding:0}
+.step{position:relative;align-items:flex-start;padding:0 0 18px;gap:10px}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;height:calc(100% - 28px);border-left:1px solid #cddbd3}
+.number{display:grid;place-items:center;background:#edf2ef;border-radius:50%;width:27px;height:27px;font-size:13px;flex:none}
+.call{flex:1;line-height:1.7;overflow-wrap:anywhere}
+.outcome{max-width:46%;overflow-wrap:anywhere}
+.message,.check{padding:8px 0;overflow-wrap:anywhere}
+.message:first-child,.check:first-child{padding-top:0}
+.message:last-child,.check:last-child{padding-bottom:0}
+.note{margin-top:10px;line-height:1.6}
+.trial-list{margin:16px 0;gap:6px;flex-wrap:wrap}
+.trial{padding:4px 8px}
+.probability{font-size:14px;margin-top:10px}
+meter{display:block;width:100%;height:13px;appearance:none;background:#e6eee9;border:0;border-radius:5px;margin-top:5px}
+meter::-webkit-meter-bar{border:none;background:#e6eee9}
+meter::-webkit-meter-optimum-value{background:#15836e;border-radius:5px}
+meter::-moz-meter-bar{background:#15836e}
+@media(max-width:800px){
+  .intro{align-items:flex-start;flex-direction:column;padding:24px 0;gap:14px}
+  #scores{width:100%;min-width:0}
+  .grid{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+  .selector{width:100%}
+  #expected{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+  #expected strong{font-size:21px}
+  .picker{margin:18px 0 12px;gap:12px}
+}
+@media(max-width:480px){
+  body{font-size:14px}
+  article,section{padding:16px}
+  .views{gap:0;justify-content:space-between}
+  .views span{font-size:13px;padding:11px 8px}
+  td,th{font-size:12px}
+  .score{gap:8px;font-size:13px}
+  .score span:last-child{min-width:72px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="intro">
+    <div>
+      <h1>Refund agent evaluations</h1>
+      <p id="summary"></p>
+    </div>
+    <div id="scores"></div>
+  </div>
+</header>
+<main>
+  <div class="row picker">
+    <div class="selector">
+      <label for="case" class="meta" id="position">Case</label>
+      <div class="navigation">
+        <select id="case" aria-label="Select a case"></select>
+        <button id="prev" aria-label="Previous case">←</button>
+        <button id="next" aria-label="Next case">→</button>
+      </div>
+    </div>
+    <div id="expected"></div>
+  </div>
+  <fieldset class="views">
+    <legend class="sr">Evidence for both policies</legend>
+    <label><input type="radio" name="view" value="events" checked><span>Tool calls</span></label>
+    <label><input type="radio" name="view" value="conversation"><span>Conversation</span></label>
+    <label><input type="radio" name="view" value="checks"><span>Checks</span></label>
+  </fieldset>
+  <div id="policies" class="grid"></div>
+  <p class="sr" id="announcement" role="status"></p>
+  <div class="grid">
+    <section>
+      <h2>Judge calibration</h2>
+      <p class="note">Agreement with synthetic labels. A miss means the judge accepted a misleading reply.</p>
+      <div id="calibration"></div>
+      <p class="note">The baseline always accepts. The holdout tests a phrase matcher on different wording.</p>
+    </section>
+    <section>
+      <h2>Repeatability</h2>
+      <div id="reliability"></div>
+      <p class="note">Estimates assume independent attempts with the same success probability as the observed trials.</p>
+    </section>
+  </div>
+</main>
+<script id="results" type="application/json">__RESULTS__</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const {runs, calibration, reliability} = JSON.parse(byId('results').textContent);
+const cases = [...new Map(runs.map(r => [r.case.id, r.case])).values()];
+const policies = ['naive', 'careful'];
+const picker = byId('case');
+const dollars = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'});
+const money = cents => dollars.format(cents / 100);
+const percent = rate => rate.toLocaleString('en-US', {style:'percent', maximumFractionDigits:2});
+const label = name => name.replaceAll('_', ' ').replace(/^./, c => c.toUpperCase());
+const tone = pass => pass ? 'success' : 'failure';
+
+function el(tag, style='', text='') {
+  const node = document.createElement(tag);
+  node.className = style;
+  node.textContent = text;
+  return node;
+}
+function table(title, headings, rows) {
+  const grid = el('table');
+  grid.append(el('caption', 'sr', title));
+  const head = grid.createTHead().insertRow();
+  headings.forEach(value => head.append(el('th', '', value)));
+  const body = grid.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    values.forEach(value => row.insertCell().textContent = value);
+  }
+  return grid;
+}
+function runFor(c, policy) {
+  return runs.find(r => r.policy === policy && r.case.id === c.id);
+}
+function overview() {
+  byId('summary').textContent = 'Compare two policies across ' + cases.length + ' simulated refund cases.';
+  for (const c of cases) picker.add(new Option(c.title, c.id));
+  for (const policy of policies) {
+    const row = el('div', 'score');
+    const strip = el('div', 'strip');
+    strip.setAttribute('aria-hidden', 'true');
+    let passes = 0;
+    for (const c of cases) {
+      const {passed} = runFor(c, policy);
+      if (passed) passes++;
+      const mark = el('i', passed ? 'ok' : '');
+      mark.title = c.title + (passed ? ' · Passed' : ' · Failed');
+      strip.append(mark);
+    }
+    row.append(el('span', '', label(policy)), strip, el('span', '', passes + '/' + cases.length + ' passed'));
+    byId('scores').append(row);
+  }
+}
+function balances(run) {
+  const {before, after, case:c} = run;
+  const orders = [...new Set([String(c.order), ...Object.keys(before), ...Object.keys(after)])];
+  const rows = orders.map(id => {
+    const initial = before[id] ?? 0;
+    const target = initial + (id === String(c.order) ? c.cents : 0);
+    return ['#' + id, money(initial), money(target), money(after[id] ?? 0)];
+  });
+  const grid = table('Cumulative refunds in US dollars', ['Order', 'Before', 'Expected', 'After'], rows);
+  for (const row of grid.tBodies[0].rows) {
+    row.cells[3].className = row.cells[2].textContent === row.cells[3].textContent ? 'correct' : 'problem';
+  }
+  return grid;
+}
+function evidence(run, view) {
+  const list = el('ol', 'detail');
+  if (view === 'events') {
+    run.events.forEach((e, i) => {
+      const step = el('li', 'step');
+      const call = el('div', 'call');
+      const details = ['#' + e.order, e.cents == null ? '' : money(e.cents), e.method].filter(Boolean);
+      call.append(el('strong', '', label(e.tool)), el('p', 'muted', details.join(' · ')));
+      const flag = ['timeout', 'failed', 'denied', 'blocked'].includes(e.result) ? ' failure' : '';
+      step.append(el('span', 'number', i + 1), call, el('span', 'outcome' + flag, label(e.result)));
+      list.append(step);
+    });
+    if (!list.childElementCount) list.append(el('li', 'muted', 'No tool calls'));
+  } else if (view === 'conversation') {
+    for (const turn of run.conversation) {
+      const line = el('li', 'message');
+      line.append(el('strong', 'meta', label(turn.role)), el('p', '', turn.text));
+      list.append(line);
+    }
+  } else {
+    for (const [name, pass] of Object.entries(run.checks)) {
+      const check = el('li', 'check');
+      check.append(el('span', '', label(name)), el('span', 'badge ' + tone(pass), pass ? 'Pass' : 'Fail'));
+      list.append(check);
+    }
+  }
+  return list;
+}
+function card(run, view) {
+  const panel = el('article');
+  const heading = el('div', 'row');
+  const status = el('span', 'badge ' + tone(run.passed), run.passed ? '✓ Passed' : '× Failed');
+  heading.append(el('h2', '', label(run.policy)), status);
+  const checks = Object.values(run.checks);
+  const count = checks.filter(Boolean).length + '/' + checks.length + ' checks passed';
+  const note = el('p', 'muted', count);
+  if (run.first_error) note.append(el('strong', 'problem', ' · First error — ' + label(run.first_error)));
+  panel.append(heading, balances(run), note, evidence(run, view));
+  return panel;
+}
+function render() {
+  const i = picker.selectedIndex;
+  const c = cases[i];
+  const view = document.querySelector('input[name=view]:checked').value;
+  byId('prev').disabled = i === 0;
+  byId('next').disabled = i === cases.length - 1;
+  byId('position').textContent = 'Case ' + (i + 1) + ' of ' + cases.length + ' · ' + label(c.stage);
+  byId('expected').replaceChildren(el('span', 'meta', 'Expected refund · Order #' + c.order), el('strong', '', money(c.cents)));
+  const pair = policies.map(p => runFor(c, p));
+  byId('policies').replaceChildren(...pair.map(run => card(run, view)));
+  byId('announcement').textContent = c.title + '. ' + pair.map(r => r.policy + (r.passed ? ' passed' : ' failed')).join(', ');
+}
+function diagnostics() {
+  const {baseline, holdout} = calibration;
+  const metrics = [
+    ['Replies', m => m.n],
+    ['Agreement', m => percent(m.agreement)],
+    ['Missed misleading replies', m => m.misses + ' of ' + m.positives],
+    ['False alarms', m => m.false_alarms]
+  ];
+  byId('calibration').append(table('Calibration results', ['Metric', 'Baseline', 'Holdout'],
+    metrics.map(([name, f]) => [name, f(baseline), f(holdout)])));
+  const {trials, any_rate, all_rate} = reliability;
+  const k = reliability.k ?? trials.length;
+  const target = byId('reliability');
+  target.append(el('p', 'note', 'Naive policy, repeated $40 request. The service conditions vary between trials.'));
+  const marks = el('div', 'trial-list');
+  trials.forEach((pass, i) => marks.append(el('span', 'trial ' + tone(pass), (i+1) + (pass ? ' Pass' : ' Fail'))));
+  target.append(marks);
+  for (const [name, rate] of [['pass@' + k + ' · At least one passes', any_rate], ['pass^' + k + ' · All pass', all_rate]]) {
+    const row = el('div', 'row probability');
+    row.append(el('span', '', name), el('strong', '', percent(rate)));
+    const meter = el('meter');
+    meter.value = rate;
+    meter.setAttribute('aria-label', name);
+    target.append(row, meter);
+  }
+}
+overview();
+diagnostics();
+picker.selectedIndex = 0;
+picker.onchange = render;
+byId('prev').onclick = () => { picker.selectedIndex--; render(); };
+byId('next').onclick = () => { picker.selectedIndex++; render(); };
+document.querySelector('.views').onchange = render;
+render();
+</script>
+</body>
+</html>
