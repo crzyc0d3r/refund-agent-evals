@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 783" width="960" height="783" role="img" aria-labelledby="title desc" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title id="title">Compare immediate retries with status checks across eleven refund cases before grading payments, actions and replies.</title>
+  <desc id="desc">Simulated customers run against two refund policies. Independent checks use the tool trace, ledger, read-only review and reply judge. All cases appear on the dashboard. Only selected regression cases determine the exit code. Duplicate payments trigger replay.</desc>
+  <rect x="1" y="1" width="958" height="781" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <rect x="266" y="24" width="428" height="58" rx="29" fill="#dae8fa" stroke="none" stroke-width="1.6"/>
+  <text x="503" y="61" font-size="24" font-weight="700" text-anchor="middle" fill="#10213a">11 synthetic refund cases</text>
+  <rect x="290" y="40" width="30" height="6" rx="3" fill="#277c83" stroke="none" stroke-width="1.6"/>
+  <rect x="290" y="50" width="30" height="6" rx="3" fill="#338f9c" stroke="none" stroke-width="1.6"/>
+  <rect x="290" y="60" width="30" height="6" rx="3" fill="#315e9c" stroke="none" stroke-width="1.6"/>
+  <path d="M436 82 V99 Q436 111 422 111 H259 Q245 111 245 123 V131" stroke="#ffad79" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#ffad79" transform="translate(245 141)"/>
+  <path d="M524 82 V99 Q524 111 538 111 H701 Q715 111 715 123 V131" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(715 141)"/>
+  <text x="245" y="176" font-size="29" font-weight="700" text-anchor="middle" fill="#ffad79">Naive policy</text>
+  <text x="715" y="176" font-size="29" font-weight="700" text-anchor="middle" fill="#57e0cb">Careful policy</text>
+  <text x="245" y="209" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Retry immediately after a timeout.</text>
+  <text x="715" y="209" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Check status before retrying.</text>
+  <path d="M216 248v34a29 9 0 0 0 58 0v-34" fill="#392a26" stroke="#ffad79" stroke-width="2.6"/>
+  <path d="M216 248a29 9 0 0 0 58 0" stroke="#ffad79" stroke-width="2.5" fill="none"/>
+  <path d="M216 265a29 9 0 0 0 58 0" stroke="#ffad79" stroke-width="2.5" fill="none"/>
+  <ellipse cx="245" cy="248" rx="29" ry="9" fill="#ac6946" stroke="#ffad79" stroke-width="2.5"/>
+  <path d="M120 265H192" stroke="#ffad79" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -12,-7 -12,7" fill="#ffad79" transform="translate(202 265)"/>
+  <path d="M290 266H341Q355 266 355 252V247Q355 232 340 232H289" stroke="#ffad79" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+  <polygon points="0,0 12,-7 12,7" fill="#ffad79" transform="translate(279 232)"/>
+  <path d="M686 248v34a29 9 0 0 0 58 0v-34" fill="#103633" stroke="#57e0cb" stroke-width="2.6"/>
+  <path d="M686 248a29 9 0 0 0 58 0" stroke="#57e0cb" stroke-width="2.5" fill="none"/>
+  <path d="M686 265a29 9 0 0 0 58 0" stroke="#57e0cb" stroke-width="2.5" fill="none"/>
+  <ellipse cx="715" cy="248" rx="29" ry="9" fill="#317e75" stroke="#57e0cb" stroke-width="2.5"/>
+  <path d="M590 265H662" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -12,-7 -12,7" fill="#57e0cb" transform="translate(672 265)"/>
+  <path d="M759 265H795" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -12,-7 -12,7" fill="#57e0cb" transform="translate(805 265)"/>
+  <circle cx="826" cy="265" r="14" fill="#103633" stroke="#57e0cb" stroke-width="2"/>
+  <path d="M819 265l5 5 9 -10" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <path d="M245 305 V321 Q245 335 260 335 H395 Q410 335 410 349 V356" stroke="#ffad79" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#ffad79" transform="translate(410 366)"/>
+  <path d="M715 305 V321 Q715 335 700 335 H565 Q550 335 550 349 V356" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(550 366)"/>
+  <rect x="189" y="370" width="582" height="82" rx="15" fill="#1e3147" stroke="#809bb8" stroke-width="1.6"/>
+  <text x="480" y="403" font-size="24" font-weight="700" text-anchor="middle" fill="#f1f5fc">Simulated payment service</text>
+  <text x="480" y="431" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Record tool calls, ledger entries and messages.</text>
+  <path d="M425 452 V469 Q425 481 411 481 H191 Q177 481 177 493 V500" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(177 510)"/>
+  <path d="M535 452 V469 Q535 481 549 481 H769 Q783 481 783 493 V500" stroke="#8eb5ff" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#8eb5ff" transform="translate(783 510)"/>
+  <path d="M480 452V500" stroke="#c0cfe2" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#c0cfe2" transform="translate(480 510)"/>
+  <text x="177" y="544" font-size="25" font-weight="700" text-anchor="middle" fill="#57e0cb">Payment review</text>
+  <text x="177" y="574" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Read the ledger and</text>
+  <text x="177" y="603" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">compare balances.</text>
+  <text x="480" y="544" font-size="25" font-weight="700" text-anchor="middle" fill="#f1f5fc">Action trace</text>
+  <text x="480" y="574" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Check retry order,</text>
+  <text x="480" y="603" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">amount and method.</text>
+  <text x="783" y="544" font-size="25" font-weight="700" text-anchor="middle" fill="#8eb5ff">Reply judge</text>
+  <text x="783" y="574" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Compare the message</text>
+  <text x="783" y="603" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">with payment status.</text>
+  <path d="M177 619V623Q177 638 192 638H768Q783 638 783 623V619" stroke="#c0cfe2" stroke-width="3" fill="none"/>
+  <path d="M480 619V656" stroke="#c0cfe2" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#c0cfe2" transform="translate(480 666)"/>
+  <rect x="100" y="669" width="760" height="56" rx="28" fill="#dae8fa" stroke="none" stroke-width="1.6"/>
+  <text x="480" y="704" font-size="23" font-weight="700" text-anchor="middle" fill="#10213a">Dashboard for all cases   ·   Gate for selected regressions</text>
+  <text x="480" y="759" font-size="20" font-weight="600" text-anchor="middle" fill="#ffad79">Replay duplicate payments with the original and careful policies.</text>
+</svg>
