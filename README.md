@@ -19,20 +19,7 @@ Open `reports/index.html` directly in a browser. Compare **Delayed confirmation*
 
 The default exit code tests the careful policy's regression cases. Run `python -B evaluate.py --gate naive --out reports/naive` to see a failing gate (exit 1). Capability cases appear in the dashboard but stay outside the gate until promoted. Each run replaces generated artifacts in its output folder. Use a separate `--out` for a new experiment.
 
-```mermaid
-flowchart LR
-    A[Golden cases] --> B[Customer and policy]
-    B --> C[Simulated payments]
-    C --> D[Trace and balances]
-    C --> E[Read-only reviewer]
-    D --> F[Independent checks]
-    E --> F
-    B --> G[Reply judge]
-    G --> F
-    F --> H[Dashboard and gate]
-    F --> I[Duplicate incidents]
-    I --> J[Replay both policies]
-```
+![Compare immediate retries with status checks across eleven refund cases before grading payments, actions and replies.](docs/architecture.svg)
 
 ## Fifteen evaluation techniques
 
